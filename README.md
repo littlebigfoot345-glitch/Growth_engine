@@ -1,12 +1,16 @@
-# Growth Engine
+# Velvet & Vow
 
-Conversion site for a productized B2B workflow automation service: fixed-scope audits and sprints for 2–50 person U.S. B2B service firms.
+Luxury lingerie storefront for bras, panties, and matching sets. Every product is photographed on a model.
 
 ## Pages
 
-- `/` — conversion landing page
-- `/checklist` — interactive 5-Workflow Readiness Checklist
-- `/audit` — 15-minute Workflow Bottleneck Audit request form
+- `/` — editorial home
+- `/shop`, `/shop/bras`, `/shop/panties`, `/shop/sets` — catalog with filters
+- `/product/[slug]` — product detail
+- `/size-guide` — fit guide
+- `/checkout` — reservation or Stripe Checkout
+- `/order/[id]` — confirmation
+- `/admin` — catalog, orders, and subscriber counts
 
 ## Local development
 
@@ -15,10 +19,8 @@ npm install
 npm run dev
 ```
 
-Lead and checklist submissions are stored in Postgres when `DATABASE_URL` is set. Locally, the app uses PGlite in `.pglite/`.
+Orders and newsletter signups are stored in Postgres when `DATABASE_URL` is set. Locally, the app uses PGlite in `.pglite/`.
 
-UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) are captured on first landing and stored with each submission.
+## Payments
 
-## Proof standard
-
-This site uses verified 2026 market benchmarks with citations. It does not invent client logos, testimonials, or case studies.
+Set `STRIPE_SECRET_KEY` to create Stripe Checkout sessions. Without that key, checkout saves a pre-order reservation with status `pending_payment`.
